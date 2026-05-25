@@ -1,0 +1,67 @@
+Phần 1 – Phân tích logic
+ SOAP trong ngữ cảnh hệ thống Legacy Core Banking
+Hiệu suất: SOAP nặng hơn REST do sử dụng XML và nhiều metadata (WSDL, envelope, header). Tuy nhiên, trong hệ thống core banking, tốc độ không phải ưu tiên số 1; thay vào đó, tính nhất quán và độ tin cậy quan trọng hơn. SOAP phù hợp vì có hỗ trợ giao dịch phân tán (distributed transactions).
+
+Bảo mật: SOAP hỗ trợ chuẩn WS-Security, chữ ký số, mã hóa XML, rất phù hợp cho ngành tài chính cần tuân thủ chuẩn quốc tế (PCI DSS, ISO 20022).
+
+Độ phức tạp: SOAP phức tạp hơn trong phát triển và bảo trì, nhưng hệ thống legacy vốn đã được xây dựng trên nền tảng này, nên việc duy trì SOAP là hợp lý.
+
+Khả năng phát triển: SOAP chậm hơn, ít linh hoạt, nhưng hệ thống core banking thường ít thay đổi, tập trung vào sự ổn định.
+
+Khả năng tích hợp: SOAP dễ tích hợp với các hệ thống doanh nghiệp truyền thống (ERP, ESB), vốn cũng dùng SOAP/XML.
+
+==========================================================================================================================
+
+Phần 2 – Báo cáo phân tích kiến trúc
+ Đề xuất kiến trúc
+Legacy Core Banking → SOAP
+
+Microservices mới → REST
+
+Tích hợp tổng thể: sử dụng API Gateway hoặc ESB để kết nối SOAP và REST, đảm bảo hai hệ thống giao tiếp được với nhau.
+
+ Báo cáo chi tiết (gạch đầu dòng)
+SOAP cho Legacy Core Banking
+
+Ưu điểm:
+
+Hỗ trợ giao dịch phân tán, đảm bảo tính nhất quán dữ liệu.
+
+Bảo mật mạnh mẽ với WS-Security.
+
+Tuân thủ chuẩn quốc tế về tài chính.
+
+Nhược điểm:
+
+Nặng nề, phức tạp, tốc độ phát triển chậm.
+
+Lý do chọn: Core banking cần ổn định, bảo mật, và toàn vẹn dữ liệu hơn là tốc độ.
+
+REST cho Microservices
+
+Ưu điểm:
+
+Nhẹ, nhanh, dễ phát triển và mở rộng.
+
+Dùng JSON, dễ tích hợp với web/mobile.
+
+Linh hoạt, phù hợp với kiến trúc microservices.
+
+Nhược điểm:
+
+Không hỗ trợ giao dịch phân tán phức tạp.
+
+Bảo mật phải bổ sung bằng OAuth2/JWT.
+
+Lý do chọn: Microservices cần hiệu suất, tốc độ phát triển, và khả năng mở rộng.
+
+ Glossary (tổng hợp khái niệm cốt lõi)
+SOAP (Simple Object Access Protocol): Giao thức web service dựa trên XML, có WSDL mô tả dịch vụ, hỗ trợ bảo mật WS-Security, giao dịch phức tạp.
+
+REST (Representational State Transfer): Phong cách kiến trúc web service, dùng HTTP chuẩn (GET, POST, PUT, DELETE), dữ liệu thường ở dạng JSON, đơn giản, nhẹ, dễ tích hợp.
+
+Idempotent: Tính chất của một phương thức (ví dụ PUT) khi gọi nhiều lần với cùng dữ liệu thì kết quả không thay đổi.
+
+Content Negotiation: Cơ chế cho phép client chọn định dạng dữ liệu trả về (JSON/XML) thông qua header Accept.
+
+API Gateway/ESB: Lớp trung gian giúp tích hợp nhiều dịch vụ khác nhau (SOAP, REST), quản lý bảo mật, routing, và chuyển đổi dữ liệu.
